@@ -1,33 +1,8 @@
 # CODEOWNERS for bold-minds/mcp-synology
 #
-# Path patterns are evaluated in order; the LAST matching pattern wins.
-# Replace @bold-minds/* team handles with your actual team/user before
-# enabling branch protection that requires code-owner review.
+# GitHub auto-requests a review from the listed owner on every PR that
+# changes a matching path. The org-level @bold-minds owner covers all
+# members; add path-scoped overrides below if specific files ever need
+# narrower review.
 
-# Default owner for everything in the repo.
-* @bold-minds/maintainers
-
-# Security-critical paths — credential handling, outbound HTTP, auth.
-# Changes require explicit security review.
-/internal/secret/             @bold-minds/maintainers @bold-minds/security
-/internal/dsm/client.go       @bold-minds/maintainers @bold-minds/security
-/internal/dsm/auth.go         @bold-minds/maintainers @bold-minds/security
-/internal/dsm/transport.go    @bold-minds/maintainers @bold-minds/security
-/internal/dsm/errors.go       @bold-minds/maintainers @bold-minds/security
-/internal/dsm/testhooks.go    @bold-minds/maintainers @bold-minds/security
-/internal/config/             @bold-minds/maintainers @bold-minds/security
-/cmd/mcp-synology/main.go     @bold-minds/maintainers @bold-minds/security
-
-# CI and release infrastructure — supply-chain risk.
-/.github/                     @bold-minds/maintainers
-/Dockerfile                   @bold-minds/maintainers
-/go.mod                       @bold-minds/maintainers
-/go.sum                       @bold-minds/maintainers
-
-# Documentation can land with a single maintainer review.
-/README.md                    @bold-minds/maintainers
-/SECURITY.md                  @bold-minds/maintainers @bold-minds/security
-/CHANGELOG.md                 @bold-minds/maintainers
-/CONTRIBUTING.md              @bold-minds/maintainers
-/CODE_OF_CONDUCT.md           @bold-minds/maintainers
-/docs/                        @bold-minds/maintainers
+* @bold-minds

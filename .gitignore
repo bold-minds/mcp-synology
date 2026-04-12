@@ -1,0 +1,6 @@
+/mcp-synology
+/dist/
+*.test
+*.out
+.env
+.env.*

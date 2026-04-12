@@ -1,0 +1,120 @@
+name: Bug report
+description: Something is broken, wrong, or misbehaving
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report.
+
+        **For security issues, do NOT use this form** — please use [GitHub Security Advisories](https://github.com/bold-minds/mcp-synology/security/advisories/new) instead. See [SECURITY.md](https://github.com/bold-minds/mcp-synology/blob/main/SECURITY.md).
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear, one-sentence description of what is wrong.
+      placeholder: "filestation_list_folder returns empty on paths containing spaces"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: |
+        Exact steps to reproduce. Include the MCP tool call (arguments), the expected result, and the actual result.
+      placeholder: |
+        1. Call `filestation_list_folder` with `{"path": "/video/My Movies"}`
+        2. Expected: list of entries under /video/My Movies
+        3. Actual: empty `files` array
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: mcp-synology version
+      description: Output of `mcp-synology version`
+      placeholder: "v0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: dsm-version
+    attributes:
+      label: DSM version and model
+      placeholder: "DSM 7.2.2-72806 Update 5 on DS1618+"
+    validations:
+      required: true
+
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version
+      description: Output of `go version` (only if you built from source)
+      placeholder: "go1.26.2 linux/amd64"
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system (where the MCP server runs)
+      placeholder: "macOS 15.2 / Ubuntu 24.04 / Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mcp-client
+    attributes:
+      label: MCP client
+      options:
+        - Claude Desktop
+        - Cursor
+        - Claude Code
+        - Other (specify in Additional context)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: password-source
+    attributes:
+      label: Password source
+      options:
+        - OS keyring (store-password)
+        - SYNOLOGY_PASSWORD_FILE
+        - SYNOLOGY_PASSWORD environment variable
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Relevant flags
+      options:
+        - label: "`SYNOLOGY_INSECURE_SKIP_VERIFY=1` is set"
+          required: false
+        - label: "`SYNOLOGY_ALLOW_WRITES=1` is set"
+          required: false
+        - label: DSM account has 2-factor authentication enabled
+          required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output (stderr)
+      description: |
+        Paste any relevant output the server wrote to stderr. **Before pasting, search for `passwd=`, `otp_code=`, `_sid=`, `device_id=`, or `SynoToken=` and make sure they are redacted** — this server's `Sanitize()` should handle these automatically, but verify before sharing.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help — screenshots, related issues, recent changes.
+    validations:
+      required: false

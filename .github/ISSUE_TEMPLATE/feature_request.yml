@@ -1,0 +1,65 @@
+name: Feature request
+description: Suggest a new tool, new argument, or new behavior
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an enhancement. A few notes up front:
+
+        - **Write tools** are gated behind `SYNOLOGY_ALLOW_WRITES=1` and destructive ones additionally require `confirm=true`. PRs or proposals that relax either gate will not be accepted.
+        - Check [CHANGELOG.md](https://github.com/bold-minds/mcp-synology/blob/main/CHANGELOG.md) and open issues first to avoid duplicates.
+        - The DSM API surface is huge. Not every namespace is in scope for v0.1; see [README.md](https://github.com/bold-minds/mcp-synology/blob/main/README.md) for what is.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can't you do today? What conversation with an LLM do you want to have that this server does not yet support?
+      placeholder: "I want to ask the LLM if my nightly HyperBackup job succeeded, but the current tool only lists tasks without filtering by state."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you add or change? A new tool? A new argument on an existing tool? A new DSM namespace? Rough shape is fine.
+      placeholder: |
+        Add a `backup_last_run_status` tool that returns the most recent run per task with its success/failure state, so the LLM can answer "did anything fail last night?" in one call.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: namespace
+    attributes:
+      label: DSM namespace (if known)
+      options:
+        - FileStation
+        - DownloadStation
+        - Core (System / Share / User)
+        - HyperBackup / ActiveBackup
+        - Docker / Container Manager
+        - Photos
+        - Surveillance Station
+        - Virtualization (VMM)
+        - Other / not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other options did you think about? What would you do today as a workaround?
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Related issues, upstream DSM API docs, or anything else.
+    validations:
+      required: false

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-08
+
 ### Added
 
 - Release pipeline: pushing a `v*` tag runs GoReleaser, which publishes Linux/macOS/Windows archives (amd64, arm64), `checksums.txt`, a CycloneDX SBOM per archive, and a multi-arch image at `ghcr.io/bold-minds/mcp-synology`.
@@ -58,5 +60,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Destructive write tools (`filestation_delete`, `downloads_delete`) require an explicit `confirm=true` argument as defense in depth.
 - Credentials are **POSTed** in the form body for every DSM call — never present on the query string or in access logs.
 
-[Unreleased]: https://github.com/bold-minds/mcp-synology/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/bold-minds/mcp-synology/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/bold-minds/mcp-synology/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/bold-minds/mcp-synology/releases/tag/v0.1.0

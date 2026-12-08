@@ -39,7 +39,7 @@ import (
 	"github.com/bold-minds/mcp-synology/internal/tools"
 )
 
-var Version = "0.1.0"
+var Version = "0.1.1"
 
 func main() {
 	log.SetOutput(os.Stderr)

@@ -61,7 +61,7 @@ func main() {
 			printUsage()
 			return
 		default:
-			log.Printf("unknown subcommand: %q", args[0])
+			fmt.Fprintf(os.Stderr, "unknown subcommand: %q\n", args[0])
 			printUsage()
 			os.Exit(2)
 		}

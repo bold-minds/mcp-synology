@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1.6
+#
+# Minimal Dockerfile used by GoReleaser for release-time image builds.
+# GoReleaser has already cross-compiled the static binary; this file only
+# wraps it in a distroless runtime image. The build-from-source version
+# lives in ./Dockerfile and is used for a direct `docker build` of the repo.
+#
+# GoReleaser's Docker build context contains:
+#   - mcp-synology           (the prebuilt binary for the target arch)
+#   - Dockerfile.goreleaser  (this file)
+# Nothing else. Do not COPY any source files here.
+#
+# FROM is pinned by digest; Dependabot tracks digest updates.
+
+FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
+COPY mcp-synology /usr/local/bin/mcp-synology
+USER nonroot:nonroot
+ENTRYPOINT ["/usr/local/bin/mcp-synology"]

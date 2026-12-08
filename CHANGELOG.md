@@ -6,9 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.1.1] — 2026-12-08
+
 ### Added
 
-- Initial scaffold (v0.1 target) with the following tool surface:
+- Release pipeline: pushing a `v*` tag runs GoReleaser, which publishes Linux/macOS/Windows archives (amd64, arm64), `checksums.txt`, a CycloneDX SBOM per archive, and a multi-arch image at `ghcr.io/bold-minds/mcp-synology`.
+- README: Install and Connect sections (Claude Code, Claude Desktop, first 2FA login, an example question).
+- Tests for the password lookup order (env, file, keyring), state-dir selection and `store-password`; `internal/config` coverage 47.9% to 97.9%.
+- Tests for the `mcp-synology` command: subcommands, missing config, and a rejected DSM login that must not log the password.
+- CI gate: `gofmt -l .` must be empty.
+
+### Changed
+
+- `main()` delegates to `realMain(args, stderr) int`, so subcommand dispatch is testable; behavior is unchanged.
+- CI coverage floor raised from 60% to 70%.
+- GitHub Actions pinned by commit SHA; staticcheck (v0.8.2), govulncheck (v1.10.0) and gosec (v2.30.0) pinned to the commits of those tags instead of `@latest`.
+- Dockerfile base images pinned by digest; `.dockerignore` added.
+- LICENSE: copyright holder is Bold Minds; full MIT warranty text restored.
+- README: status states the test basis, the Layout section lists every package, and the security section notes that both delete tools require `confirm=true`.
+
+### Fixed
+
+- `gofmt` formatting in `internal/dsm/api/core/core.go` and `internal/secret/secret.go`.
+
+## [0.1.0] — 2026-12-08
+
+### Added
+
+- First release, with the following tool surface:
   - **System (read):** `synology_info`, `synology_utilization`
   - **Admin (read):** `synology_list_shares_admin`, `synology_list_users`
   - **FileStation (read):** `filestation_list_shares`, `filestation_list_folder`, `filestation_stat`
@@ -29,10 +54,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - Stdio transport only; no inbound network surface.
 - Subpackage-per-namespace layout under `internal/dsm/api/*` to scale with DSM's large API surface.
 
-## Security
+### Security
 
 - Write tools are **not registered** at startup when `SYNOLOGY_ALLOW_WRITES=1` is absent — they do not appear in `tools/list` and cannot be invoked.
 - Destructive write tools (`filestation_delete`, `downloads_delete`) require an explicit `confirm=true` argument as defense in depth.
 - Credentials are **POSTed** in the form body for every DSM call — never present on the query string or in access logs.
 
-[Unreleased]: https://github.com/bold-minds/mcp-synology/compare/HEAD
+[Unreleased]: https://github.com/bold-minds/mcp-synology/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/bold-minds/mcp-synology/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/bold-minds/mcp-synology/releases/tag/v0.1.0

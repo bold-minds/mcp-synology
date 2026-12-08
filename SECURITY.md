@@ -8,8 +8,9 @@ Only the **latest released minor version** receives security patches.
 
 | Version | Supported |
 | ------- | --------- |
-| `0.1.x` | ✅        |
-| older   | ❌        |
+| `0.1.x` | Yes       |
+
+When a newer minor version ships, `0.1.x` stops receiving patches.
 
 ## Reporting a vulnerability
 

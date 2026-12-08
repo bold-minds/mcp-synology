@@ -1,0 +1,44 @@
+# Keep the Docker build context minimal: no git history, tests, docs or
+# local secrets in the builder stage's layers.
+
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Tests and fixtures
+**/*_test.go
+**/testdata/
+
+# Docs (not needed to build the binary)
+docs/
+*.md
+LICENSE
+
+# Editor/IDE state
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# CI / release config
+.github/
+.goreleaser.yaml
+
+# Local build artifacts
+/mcp-synology
+/dist/
+coverage.out
+*.log
+
+# Local secrets: none of these should exist in-tree
+.env
+.env.*
+*.pem
+*.key
+secrets/

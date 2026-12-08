@@ -19,9 +19,9 @@ type ListSharesResult struct {
 }
 
 type ListFolderArgs struct {
-	Path   string `json:"path" jsonschema:"required,description=Absolute DSM path starting with /, e.g. /video/movies"`
+	Path   string `json:"path" jsonschema:"Absolute DSM path starting with /, e.g. /video/movies"`
 	Offset int    `json:"offset,omitempty"`
-	Limit  int    `json:"limit,omitempty" jsonschema:"description=Max entries to return (default 200, hard cap 1000)"`
+	Limit  int    `json:"limit,omitempty" jsonschema:"Max entries to return (default 200, hard cap 1000)"`
 }
 
 type ListFolderResult struct {
@@ -31,7 +31,7 @@ type ListFolderResult struct {
 }
 
 type StatArgs struct {
-	Path string `json:"path" jsonschema:"required"`
+	Path string `json:"path"`
 }
 
 func validatePath(p string) error {

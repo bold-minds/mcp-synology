@@ -19,18 +19,18 @@ type ListDownloadsResult struct {
 }
 
 type CreateDownloadArgs struct {
-	URIs        []string `json:"uris" jsonschema:"required,description=One or more http(s)/ftp/magnet URIs"`
-	Destination string   `json:"destination,omitempty" jsonschema:"description=DSM share-relative path, e.g. 'video/incoming'"`
+	URIs        []string `json:"uris" jsonschema:"One or more http(s)/ftp/magnet URIs"`
+	Destination string   `json:"destination,omitempty" jsonschema:"DSM share-relative path, e.g. 'video/incoming'"`
 }
 
 type TaskIDsArgs struct {
-	IDs []string `json:"ids" jsonschema:"required,description=Task IDs from downloads_list"`
+	IDs []string `json:"ids" jsonschema:"Task IDs from downloads_list"`
 }
 
 type DeleteDownloadsArgs struct {
-	IDs           []string `json:"ids" jsonschema:"required"`
-	ForceComplete bool     `json:"force_complete,omitempty" jsonschema:"description=Treat as completed rather than cancelled"`
-	Confirm       bool     `json:"confirm" jsonschema:"required,description=Must be true; guards against accidental LLM calls"`
+	IDs           []string `json:"ids"`
+	ForceComplete bool     `json:"force_complete,omitempty" jsonschema:"Treat as completed rather than cancelled"`
+	Confirm       bool     `json:"confirm" jsonschema:"Must be true; guards against accidental LLM calls"`
 }
 
 type BulkResult struct {

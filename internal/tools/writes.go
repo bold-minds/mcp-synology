@@ -16,18 +16,18 @@ import (
 )
 
 type CreateFolderArgs struct {
-	ParentPath string `json:"parent_path" jsonschema:"required,description=Absolute DSM path under which to create"`
-	Name       string `json:"name" jsonschema:"required,description=New folder name (no slashes)"`
+	ParentPath string `json:"parent_path" jsonschema:"Absolute DSM path under which to create"`
+	Name       string `json:"name" jsonschema:"New folder name (no slashes)"`
 }
 
 type DeleteArgs struct {
-	Path    string `json:"path" jsonschema:"required"`
-	Confirm bool   `json:"confirm" jsonschema:"required,description=Must be true; guards against accidental LLM calls"`
+	Path    string `json:"path"`
+	Confirm bool   `json:"confirm" jsonschema:"Must be true; guards against accidental LLM calls"`
 }
 
 type RenameArgs struct {
-	Path    string `json:"path" jsonschema:"required"`
-	NewName string `json:"new_name" jsonschema:"required"`
+	Path    string `json:"path"`
+	NewName string `json:"new_name"`
 }
 
 type OKResult struct {

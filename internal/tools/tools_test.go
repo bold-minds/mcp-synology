@@ -298,6 +298,10 @@ func TestWriteToolsRejectBadInputWithoutCallingDSM(t *testing.T) {
 		{"downloads_resume", map[string]any{"ids": []string{}}},
 		{"downloads_delete", map[string]any{"ids": []string{}, "confirm": true}},
 		{"downloads_delete", map[string]any{"ids": []string{"a"}, "confirm": false}},
+		// Required fields left out entirely: the input schema refuses these.
+		{"filestation_list_folder", map[string]any{}},
+		{"filestation_delete", map[string]any{"path": "/video/x"}},
+		{"downloads_create", map[string]any{}},
 	}
 	for _, tc := range bad {
 		if res := call(t, cs, tc.tool, tc.args); !res.IsError {

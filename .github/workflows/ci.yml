@@ -10,6 +10,9 @@ on:
 # permissions explicitly (Scorecard TokenPermissions guidance).
 # No untrusted event inputs (issue title, PR body, commit message, etc.)
 # are interpolated into run: steps anywhere in this file.
+#
+# Actions are pinned by commit SHA and Go tools by the commit of a tagged
+# release, so a moved tag upstream cannot change what runs here.
 permissions: {}
 
 jobs:
@@ -19,12 +22,21 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version: '1.26.x'
           check-latest: true
+
+      - name: Verify gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt needed on:"
+            echo "$unformatted"
+            exit 1
+          fi
 
       - name: Verify modules tidy
         run: |
@@ -41,8 +53,10 @@ jobs:
         run: go test -race -shuffle=on -covermode=atomic -coverprofile=coverage.out ./...
 
       - name: Coverage threshold gate
+        # Below current real coverage to leave room for refactors, high
+        # enough to catch a PR that deletes a test file. Raise it on purpose.
         env:
-          COVERAGE_FLOOR: "60.0"
+          COVERAGE_FLOOR: "70.0"
         run: |
           total=$(go tool cover -func=coverage.out | awk '/^total:/ {print $3}' | tr -d '%')
           echo "Total coverage: ${total}% (floor: ${COVERAGE_FLOOR}%)"
@@ -50,7 +64,7 @@ jobs:
             || { echo "::error::coverage ${total}% < floor ${COVERAGE_FLOOR}%"; exit 1; }
 
       - name: Upload coverage
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: coverage
           path: coverage.out
@@ -61,13 +75,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version: '1.26.x'
           check-latest: true
       - name: Install staticcheck
-        run: go install honnef.co/go/tools/cmd/staticcheck@latest
+        # Commit of the v0.8.2 tag (honnef.co/go/tools).
+        run: go install honnef.co/go/tools/cmd/staticcheck@54455593555daf6bfcf3c480faaada7de3145357
       - run: staticcheck ./...
 
   govulncheck:
@@ -76,13 +91,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version: '1.26.x'
           check-latest: true
       - name: Install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+        # Commit of the v1.10.0 tag (golang.org/x/vuln).
+        run: go install golang.org/x/vuln/cmd/govulncheck@ef4cb2f7cae47fe3e21fc596455f694951867b29
       - run: govulncheck ./...
 
   gosec:
@@ -91,11 +107,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version: '1.26.x'
           check-latest: true
       - name: Install gosec
-        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+        # Commit of the v2.30.0 tag (github.com/securego/gosec/v2).
+        run: go install github.com/securego/gosec/v2/cmd/gosec@5eb1d104ef85ff2c905c877eb600e8c1dee33a22
       - run: gosec -quiet ./...

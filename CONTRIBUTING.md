@@ -31,9 +31,9 @@ git clone https://github.com/bold-minds/mcp-synology
 cd mcp-synology
 go mod download
 # Pins match CI (.github/workflows/ci.yml).
-go install honnef.co/go/tools/cmd/staticcheck@latest
-go install golang.org/x/vuln/cmd/govulncheck@latest
-go install github.com/securego/gosec/v2/cmd/gosec@latest
+go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
+go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
 ```
 
 ## Running checks locally
@@ -41,6 +41,7 @@ go install github.com/securego/gosec/v2/cmd/gosec@latest
 All of the following must pass before a PR merges — CI enforces them.
 
 ```bash
+test -z "$(gofmt -l .)"           # formatting
 go vet ./...                      # static checks
 staticcheck ./...                 # extra lints
 go test -race -shuffle=on ./...   # race-detected tests, random order
@@ -90,6 +91,7 @@ Keep subject lines under 72 characters. Use the body for the why.
 
 ## Pull request checklist
 
+- [ ] `gofmt -l .` prints nothing
 - [ ] `go vet ./...` passes
 - [ ] `staticcheck ./...` passes
 - [ ] `go test -race ./...` passes

@@ -82,6 +82,6 @@ The `hostLock` RoundTripper compares `req.URL.Hostname()` case-insensitively aga
 
 ### Target is DS1618+ on DSM 7.2, x86_64
 
-The scaffold was designed and tested (unit-test level) against documentation and community libraries for DS1618+. The MCP server runs on the user's *client* machine, not on the NAS, so Synology hardware compatibility is not a constraint for the binary itself — only for the DSM APIs it calls. Namespaces like `SYNO.Virtualization.VMM` or `SYNO.SurveillanceStation.*` require the corresponding DSM package to be installed.
+v0.1 was designed and unit-tested against documentation and community libraries for DS1618+; it has not yet been run against a live NAS. The MCP server runs on the user's *client* machine, not on the NAS, so Synology hardware compatibility is not a constraint for the binary itself — only for the DSM APIs it calls. Namespaces like `SYNO.Virtualization.VMM` or `SYNO.SurveillanceStation.*` require the corresponding DSM package to be installed.
 
 **Revisit when:** v0.2 adds VMM or Surveillance Station tools.

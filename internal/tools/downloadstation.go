@@ -138,7 +138,7 @@ func validateURIs(uris []string) error {
 			strings.HasPrefix(lower, "magnet:"):
 			// ok
 		default:
-			return errors.New("URI must be http(s)://, ftp(s)://, or magnet:")
+			return errors.New("URI must start with http://, https://, ftp://, ftps:// or magnet")
 		}
 	}
 	return nil

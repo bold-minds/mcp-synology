@@ -108,7 +108,7 @@ func resolvePassword(user string) (secret.Secret, error) {
 		return secret.New(v), nil
 	}
 	if p := os.Getenv("SYNOLOGY_PASSWORD_FILE"); p != "" {
-		b, err := os.ReadFile(p) // #nosec G304 -- operator-supplied path
+		b, err := os.ReadFile(p) // #nosec G304 G703 -- operator-supplied path
 		if err != nil {
 			return secret.Secret{}, fmt.Errorf("read SYNOLOGY_PASSWORD_FILE: %w", err)
 		}

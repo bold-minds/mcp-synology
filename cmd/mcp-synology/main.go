@@ -25,6 +25,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"os/signal"
@@ -43,42 +44,47 @@ var Version = "0.1.0"
 func main() {
 	log.SetOutput(os.Stderr)
 	log.SetFlags(log.LstdFlags | log.Lmicroseconds)
+	os.Exit(realMain(os.Args[1:], os.Stderr))
+}
 
-	args := os.Args[1:]
+// realMain dispatches the subcommand in args and returns the process exit
+// code. It never calls os.Exit, so deferred cleanup in run() always runs.
+func realMain(args []string, stderr io.Writer) int {
 	if len(args) > 0 {
 		switch args[0] {
 		case "store-password":
 			if err := config.StorePasswordFromStdin(); err != nil {
 				log.Printf("store-password: %v", dsm.Sanitize(err.Error()))
-				os.Exit(1)
+				return 1
 			}
 			log.Printf("password stored in OS keyring")
-			return
+			return 0
 		case "version":
-			fmt.Fprintln(os.Stderr, "mcp-synology", Version)
-			return
+			_, _ = fmt.Fprintln(stderr, "mcp-synology", Version)
+			return 0
 		case "-h", "--help", "help":
-			printUsage()
-			return
+			printUsage(stderr)
+			return 0
 		default:
-			fmt.Fprintf(os.Stderr, "unknown subcommand: %q\n", args[0])
-			printUsage()
-			os.Exit(2)
+			_, _ = fmt.Fprintf(stderr, "unknown subcommand: %q\n", args[0])
+			printUsage(stderr)
+			return 2
 		}
 	}
 
 	if err := run(); err != nil {
 		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
 			log.Printf("mcp-synology shutting down: %v", err)
-			return
+			return 0
 		}
 		log.Printf("fatal: %v", dsm.Sanitize(err.Error()))
-		os.Exit(1)
+		return 1
 	}
+	return 0
 }
 
-func printUsage() {
-	fmt.Fprintln(os.Stderr, `mcp-synology — Synology DSM Model Context Protocol server
+func printUsage(w io.Writer) {
+	_, _ = fmt.Fprintln(w, `mcp-synology — Synology DSM Model Context Protocol server
 
 Usage:
   mcp-synology                 Run the MCP server on stdio (default)

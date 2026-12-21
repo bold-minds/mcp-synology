@@ -8,7 +8,7 @@
 # rewrite cannot silently change the base image. Dependabot tracks digest
 # updates (see .github/dependabot.yml).
 
-FROM golang:1.26-alpine@sha256:23e0b907da9d3eb59eb569605960249002b24c711905547db26336c7fed694f9 AS build
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
